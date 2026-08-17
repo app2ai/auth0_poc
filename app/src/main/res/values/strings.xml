@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Auth0 Native POC</string>
+
+    <!-- Replace with your tenant's values. A CUSTOM DOMAIN is required for passkeys. -->
+    <string name="auth0_domain">dev-kk0t4yjcarrkv7cd.us.auth0.com</string>
+    <string name="auth0_client_id">xIMlZlBGiuqsI1XYkC8XDUM6ZSlBllxl</string>
+    <!-- The Auth0 Database connection name (Dashboard > Authentication > Database) -->
+    <string name="auth0_db_connection">Username-Password-Authentication</string>
+    <!-- The Auth0 Passwordless connection name, usually "email" -->
+    <string name="auth0_passwordless_connection">email</string>
+</resources>

@@ -1,0 +1,11 @@
+com.example.auth0poc
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string auth0_client_id
+string auth0_db_connection
+string auth0_domain
+string auth0_passwordless_connection
+style Theme_Auth0Poc
