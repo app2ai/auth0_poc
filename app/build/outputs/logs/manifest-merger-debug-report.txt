@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-27:12
-INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-27:12
-INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-27:12
-INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-27:12
+ADDED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-34:12
+INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-34:12
+INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-34:12
+INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:2:1-34:12
 MERGED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:4:1-48:12
 MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\431ec0a11634c2b9d43cd0a051589526\transformed\credentials-play-services-auth-1.3.0\AndroidManifest.xml:17:1-44:12
 MERGED from [androidx.credentials:credentials:1.3.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\c87b2290e67ba0f886de26c1055a9e5a\transformed\credentials-1.3.0\AndroidManifest.xml:2:1-7:12
@@ -81,9 +81,9 @@ MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.5] C:\Users\H
 MERGED from [androidx.compose.runtime:runtime-android:1.7.5] C:\Users\H P\.gradle\caches\9.7.0\transforms\2eb4691b4989516b74d94562d08ab537\transformed\runtime-release\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\bf6cf7432e84f8086ad6f889f9f0cc17\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
 MERGED from [com.auth0.android:jwtdecode:2.0.2] C:\Users\H P\.gradle\caches\9.7.0\transforms\daba5620a44603521e9033d8e2c3229b\transformed\jwtdecode-2.0.2\AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\0f2d5645e08fb8c275c43265930429bf\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\f844695b0f8d513a812ce49e1b022f45\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\b88678e1189ef7e4c5318e428b13a68f\transformed\profileinstaller-1.3.1\AndroidManifest.xml:17:1-55:12
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\0f2d5645e08fb8c275c43265930429bf\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\73b6caa408c3937c232d3bf81966f5a8\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
 MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\1d07ecd650bf98132a9c28a8e1ef31d3\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\d6fe6030eadab34863afaeed7d0fa953\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
@@ -109,8 +109,8 @@ MERGED from [androidx.biometric:biometric:1.2.0-alpha05] C:\Users\H P\.gradle\ca
 	android:name
 		ADDED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:5:22-69
 application
-ADDED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:7:5-25:19
-INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:7:5-25:19
+ADDED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:7:5-32:19
+INJECTED from C:\Users\H P\AndroidStudioProjects\auth-android-poc\app\src\main\AndroidManifest.xml:7:5-32:19
 MERGED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:22:5-46:19
 MERGED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:22:5-46:19
 MERGED from [androidx.credentials:credentials-play-services-auth:1.3.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\431ec0a11634c2b9d43cd0a051589526\transformed\credentials-play-services-auth-1.3.0\AndroidManifest.xml:23:5-42:19
@@ -333,12 +333,12 @@ MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\H P\.gr
 MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\bf6cf7432e84f8086ad6f889f9f0cc17\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
 MERGED from [com.auth0.android:jwtdecode:2.0.2] C:\Users\H P\.gradle\caches\9.7.0\transforms\daba5620a44603521e9033d8e2c3229b\transformed\jwtdecode-2.0.2\AndroidManifest.xml:7:5-9:41
 MERGED from [com.auth0.android:jwtdecode:2.0.2] C:\Users\H P\.gradle\caches\9.7.0\transforms\daba5620a44603521e9033d8e2c3229b\transformed\jwtdecode-2.0.2\AndroidManifest.xml:7:5-9:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\0f2d5645e08fb8c275c43265930429bf\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\0f2d5645e08fb8c275c43265930429bf\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\f844695b0f8d513a812ce49e1b022f45\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\f844695b0f8d513a812ce49e1b022f45\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\b88678e1189ef7e4c5318e428b13a68f\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\b88678e1189ef7e4c5318e428b13a68f\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\0f2d5645e08fb8c275c43265930429bf\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\0f2d5645e08fb8c275c43265930429bf\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\73b6caa408c3937c232d3bf81966f5a8\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\H P\.gradle\caches\9.7.0\transforms\73b6caa408c3937c232d3bf81966f5a8\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
 MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\1d07ecd650bf98132a9c28a8e1ef31d3\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
@@ -393,7 +393,7 @@ ADDED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\tra
 		ADDED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:33:17-42
 	tools:targetApi
 		ADDED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:34:17-36
-intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:@string/auth0_domain+data:pathPrefix:/android/com.example.auth0poc/callback+data:scheme:auth0poc
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:dev-kk0t4yjcarrkv7cd.us.auth0.com+data:pathPrefix:/android/com.example.auth0poc/callback+data:scheme:auth0poc
 ADDED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:32:13-44:29
 	android:autoVerify
 		ADDED from [com.auth0.android:auth0:4.0.0] C:\Users\H P\.gradle\caches\9.7.0\transforms\47052ce2fe579a3eafe97d1596bc3668\transformed\auth0-4.0.0\AndroidManifest.xml:33:17-42

@@ -23,4 +23,5 @@ class Auth0Provider(context: Context) {
 
     val databaseConnection: String = context.getString(R.string.auth0_db_connection)
     val passwordlessConnection: String = context.getString(R.string.auth0_passwordless_connection)
+    val scheme: String = context.getString(R.string.auth0_scheme)
 }

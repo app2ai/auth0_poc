@@ -14,7 +14,8 @@ import androidx.compose.ui.unit.dp
 fun LoginChoiceScreen(
     onChooseEmailPassword: () -> Unit,
     onChoosePasswordless: () -> Unit,
-    onChoosePasskey: () -> Unit
+    onChoosePasskey: () -> Unit,
+    onChooseUniversalLogin: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -24,5 +25,6 @@ fun LoginChoiceScreen(
         Button(onClick = onChooseEmailPassword, modifier = Modifier) { Text("Email & password") }
         Button(onClick = onChoosePasswordless, modifier = Modifier) { Text("Passwordless (email code)") }
         Button(onClick = onChoosePasskey, modifier = Modifier) { Text("Passkey") }
+        Button(onClick = onChooseUniversalLogin, modifier = Modifier) { Text("Universal Login (Auth0 hosted page)") }
     }
 }

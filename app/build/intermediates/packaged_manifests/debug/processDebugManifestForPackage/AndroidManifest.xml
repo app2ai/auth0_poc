@@ -49,6 +49,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+          No manual redirect activity is declared here. The Auth0 SDK's own manifest
+          merges in a RedirectActivity with an intent-filter built from the
+          ${auth0Domain} / ${auth0Scheme} placeholders (see app/build.gradle.kts) -
+          that's what Universal Login's Custom Tab redirects back into.
+        -->
+
         <activity
             android:name="com.auth0.android.provider.AuthenticationActivity"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden"
@@ -65,7 +73,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:host="@string/auth0_domain"
+                    android:host="dev-kk0t4yjcarrkv7cd.us.auth0.com"
                     android:pathPrefix="/android/com.example.auth0poc/callback"
                     android:scheme="auth0poc" />
             </intent-filter>

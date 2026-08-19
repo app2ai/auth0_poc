@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.auth0poc.app-mergeDebugResources-66:/values-v30/values-v30.xml",
+            "outputFile": "com.example.auth0poc.app-mergeDebugResources-67:/values-v30/values-v30.xml",
             "map": [
                 {
                     "source": "C:\\Users\\H P\\.gradle\\caches\\9.7.0\\transforms\\5abf3b626d3dccfbb91246c8e794ae76\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",

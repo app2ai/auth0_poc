@@ -1,12 +1,13 @@
 # Auth0 Native Android POC
 
-Single-module Android app (Kotlin, Jetpack Compose) demonstrating **native**
-Auth0 integration - no Universal Login / WebView - covering:
+Single-module Android app (Kotlin, Jetpack Compose) demonstrating Auth0
+integration covering:
 
-- Email + password (Database connection)
-- Passwordless (email OTP)
-- Passkeys (WebAuthn via Android Credential Manager)
+- Email + password (native, Database connection)
+- Passwordless (native, email OTP)
+- Passkeys (native, WebAuthn via Android Credential Manager)
 - Biometric-gated local session unlock (Auth0 `SecureCredentialsManager`)
+- **Universal Login** (Auth0-hosted page via `WebAuthProvider` + Custom Tabs)
 
 Architecture: Clean Architecture (`domain` / `data` / `presentation`) + MVI,
 Koin for DI, Gson for JSON. See package structure under
@@ -28,13 +29,28 @@ Koin for DI, Gson for JSON. See package structure under
 6. In the application's settings, enable the **Password / Realm** and
    **Passwordless OTP** grant types under Advanced > Grant Types (needed
    because this app talks to the Authentication API directly instead of
-   Universal Login).
+   Universal Login for those three flows).
+7. **For Universal Login specifically**, add these to the application's
+   settings (Applications > [your app] > Settings):
+    - **Allowed Callback URLs**: `{YOUR_SCHEME}://{YOUR_DOMAIN}/android/com.example.auth0poc/callback`
+    - **Allowed Logout URLs**: same value
+      With the defaults in this project (`auth0Scheme = "auth0poc"`), that's:
+      `auth0poc://YOUR_AUTH0_CUSTOM_DOMAIN/android/com.example.auth0poc/callback`
+      Get this wrong and the Custom Tab will come back with an "invalid
+      callback" error instead of returning to the app.
 
-Then fill in `app/src/main/res/values/strings.xml`:
+Then fill in the three values in `app/build.gradle.kts` (`defaultConfig`
+block, not `strings.xml` - see the comment there for why):
+
+```kotlin
+val auth0Domain = "YOUR_AUTH0_CUSTOM_DOMAIN"
+val auth0ClientId = "YOUR_AUTH0_NATIVE_CLIENT_ID"
+val auth0Scheme = "auth0poc"
+```
+
+Also set the connection names in `app/src/main/res/values/strings.xml`:
 
 ```xml
-<string name="auth0_domain">YOUR_CUSTOM_DOMAIN</string>
-<string name="auth0_client_id">YOUR_NATIVE_CLIENT_ID</string>
 <string name="auth0_db_connection">Username-Password-Authentication</string>
 <string name="auth0_passwordless_connection">email</string>
 ```
@@ -51,6 +67,10 @@ double-checking against the version you resolve:
 - `AuthenticationAPIClient.signupWithPasskey`, `.passkeyChallenge`,
   `.signinWithPasskey` - the passkey endpoints. Verified against Auth0's
   own "Sign up and Login with Passkeys on Android" guide.
+- `WebAuthProvider.login(account).withScheme(scheme).start(activity, callback)`
+    - the Universal Login entry point. Double-check this against your
+      resolved SDK version; older/newer versions have shuffled some
+      `WebAuthProvider` builder method names between releases.
 - `PasswordlessType` import path - double-check the package Android Studio
   resolves it to; it's under the SDK's authentication request types.
 - `LocalAuthenticationOptions` / `BiometricPolicy` / `AuthenticationLevel`
@@ -69,18 +89,29 @@ domain/    - AuthRepository interface, use cases, framework-agnostic models
 data/      - AuthRepositoryImpl (only class touching the Auth0 SDK),
              Credential Manager passkey bridge, SecureCredentialsManager setup
 presentation/ - one package per screen (login, passwordless, passkey,
-                 biometric), each with a Contract (State/Intent/Effect),
-                 a ViewModel, and a Compose screen
+                 universal login, biometric gate), each with a Contract
+                 (State/Intent/Effect), a ViewModel, and a Compose screen
 di/        - Koin modules (data / domain / presentation)
 ```
 
 ## 4. Flow
 
 App launch -> `BiometricGateScreen` checks for a stored session:
-- none found -> `LoginChoiceScreen` (pick email/password, passwordless, or
-  passkey)
+- none found -> `LoginChoiceScreen` (pick email/password, passwordless,
+  passkey, or Universal Login)
 - found -> biometric/lock-screen prompt -> `HomeScreen`
 
-Any successful login/sign-up from any of the three methods stores the
+Any successful login/sign-up from any of the four methods stores the
 session via `SecureCredentialsManager` and navigates to `HomeScreen`
 directly.
+
+**Known limitation:** logging out currently only clears the local
+`SecureCredentialsManager` session, not the browser's Auth0 SSO cookie set
+by Universal Login. That means logging out and choosing Universal Login
+again may silently re-authenticate without showing the hosted login page.
+To fully sign out of the browser session too, call
+`WebAuthProvider.logout(account).withScheme(scheme).start(activity, callback)`
+from the logout action - not yet wired up here since it needs an `Activity`
+threaded through `HomeViewModel`/`LogoutUseCase`, which touches the existing
+logout path. Happy to add this next if you want a clean sign-out story
+across all four methods.

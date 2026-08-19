@@ -1,5 +1,6 @@
 package com.example.auth0poc.data.repository
 
+import android.app.Activity
 import androidx.fragment.app.FragmentActivity
 import com.auth0.android.authentication.AuthenticationException
 import com.auth0.android.authentication.storage.CredentialsManagerException
@@ -7,6 +8,8 @@ import com.auth0.android.authentication.storage.SecureCredentialsManager
 import com.auth0.android.authentication.AuthenticationAPIClient
 import com.auth0.android.jwt.JWT
 import com.auth0.android.authentication.PasswordlessType
+import com.auth0.android.callback.Callback
+import com.auth0.android.provider.WebAuthProvider
 import com.auth0.android.request.PublicKeyCredentials
 import com.auth0.android.request.UserData
 import com.auth0.android.result.Credentials
@@ -22,6 +25,7 @@ import com.example.auth0poc.domain.repository.AuthRepository
 import com.google.gson.Gson
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
+import kotlin.jvm.java
 
 class AuthRepositoryImpl(
     private val auth0Provider: Auth0Provider,
@@ -42,6 +46,29 @@ class AuthRepositoryImpl(
             .validateClaims()
             .await()
         credentials.also { storageManager.saveCredentials(it) }.toAuthSession()
+    }
+
+    // ---------------------------------------------------------------------
+    // Universal Login (Auth0-hosted page, via Custom Tabs)
+    // ---------------------------------------------------------------------
+
+    override suspend fun loginWithUniversalLogin(hostActivity: Any): AuthResult<AuthSession> {
+        val activity = hostActivity as? Activity
+            ?: return AuthResult.Failure(AuthFailure.Unknown("hostActivity must be an Activity"))
+        return suspendCancellableCoroutine { continuation ->
+            WebAuthProvider.login(auth0Provider.account)
+                .withScheme(auth0Provider.scheme)
+                .start(activity, object : Callback<Credentials, AuthenticationException> {
+                    override fun onSuccess(result: Credentials) {
+                        storageManager.saveCredentials(result)
+                        continuation.resume(AuthResult.Success(result.toAuthSession()))
+                    }
+
+                    override fun onFailure(error: AuthenticationException) {
+                        continuation.resume(AuthResult.Failure(error.toAuthFailure()))
+                    }
+                })
+        }
     }
 
     // ---------------------------------------------------------------------
@@ -145,8 +172,8 @@ class AuthRepositoryImpl(
 
     private fun AuthenticationException.toAuthFailure(): AuthFailure = when {
         isMultifactorRequired -> AuthFailure.MfaRequired(mfaRequiredErrorPayload?.mfaToken.orEmpty())
-        isNetworkError -> AuthFailure.Network("")
-        else -> AuthFailure.InvalidCredentials("")
+        isNetworkError -> AuthFailure.Network("network error")
+        else -> AuthFailure.InvalidCredentials("Authentication failed")
     }
 
     private fun Credentials.toAuthSession(): AuthSession {

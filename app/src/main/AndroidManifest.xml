@@ -22,6 +22,13 @@
             </intent-filter>
         </activity>
 
+        <!--
+          No manual redirect activity is declared here. The Auth0 SDK's own manifest
+          merges in a RedirectActivity with an intent-filter built from the
+          ${auth0Domain} / ${auth0Scheme} placeholders (see app/build.gradle.kts) -
+          that's what Universal Login's Custom Tab redirects back into.
+        -->
+
     </application>
 
 </manifest>

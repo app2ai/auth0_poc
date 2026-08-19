@@ -9,4 +9,5 @@ string auth0_client_id
 string auth0_db_connection
 string auth0_domain
 string auth0_passwordless_connection
+string auth0_scheme
 style Theme.Auth0Poc

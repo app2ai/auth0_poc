@@ -11,6 +11,7 @@ import com.example.auth0poc.presentation.home.HomeScreen
 import com.example.auth0poc.presentation.login.LoginScreen
 import com.example.auth0poc.presentation.passkey.PasskeyScreen
 import com.example.auth0poc.presentation.passwordless.PasswordlessScreen
+import com.example.auth0poc.presentation.universal.UniversalLoginScreen
 
 @Composable
 fun Auth0PocNavHost(navController: NavHostController = rememberNavController()) {
@@ -27,7 +28,8 @@ fun Auth0PocNavHost(navController: NavHostController = rememberNavController()) 
             LoginChoiceScreen(
                 onChooseEmailPassword = { navController.navigate(Routes.LOGIN_PASSWORD) },
                 onChoosePasswordless = { navController.navigate(Routes.LOGIN_PASSWORDLESS) },
-                onChoosePasskey = { navController.navigate(Routes.LOGIN_PASSKEY) }
+                onChoosePasskey = { navController.navigate(Routes.LOGIN_PASSKEY) },
+                onChooseUniversalLogin = { navController.navigate(Routes.LOGIN_UNIVERSAL) }
             )
         }
 
@@ -41,6 +43,10 @@ fun Auth0PocNavHost(navController: NavHostController = rememberNavController()) 
 
         composable(Routes.LOGIN_PASSKEY) {
             PasskeyScreen(onNavigateHome = { navController.navigateClearingBackStack(Routes.HOME) })
+        }
+
+        composable(Routes.LOGIN_UNIVERSAL) {
+            UniversalLoginScreen(onNavigateHome = { navController.navigateClearingBackStack(Routes.HOME) })
         }
 
         composable(Routes.HOME) {

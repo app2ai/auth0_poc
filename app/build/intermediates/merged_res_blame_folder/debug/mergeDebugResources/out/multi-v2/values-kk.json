@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.auth0poc.app-mergeDebugResources-66:/values-kk/values-kk.xml",
+            "outputFile": "com.example.auth0poc.app-mergeDebugResources-67:/values-kk/values-kk.xml",
             "map": [
                 {
                     "source": "C:\\Users\\H P\\.gradle\\caches\\9.7.0\\transforms\\879803e2901bebad4bd490a6d625a86c\\transformed\\biometric-1.2.0-alpha05\\res\\values-kk\\values-kk.xml",

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.auth0poc.app-mergeDebugResources-66:/values-ta/values-ta.xml",
+            "outputFile": "com.example.auth0poc.app-mergeDebugResources-67:/values-ta/values-ta.xml",
             "map": [
                 {
                     "source": "C:\\Users\\H P\\.gradle\\caches\\9.7.0\\transforms\\188b6d523d9e53eefa2b6c41f14548ea\\transformed\\ui-release\\res\\values-ta\\values-ta.xml",

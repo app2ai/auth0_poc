@@ -15,6 +15,9 @@ interface AuthRepository {
     // --- Email / password (native "Login with database connection") ---
     suspend fun loginWithPassword(email: String, password: String): AuthResult<AuthSession>
 
+    // --- Universal Login (Auth0-hosted login page, via Custom Tabs) ---
+    suspend fun loginWithUniversalLogin(hostActivity: Any): AuthResult<AuthSession>
+
     // --- Passwordless (native two-step OTP flow) ---
     suspend fun startPasswordlessLogin(email: String): AuthResult<Unit>
     suspend fun verifyPasswordlessCode(email: String, code: String): AuthResult<AuthSession>
